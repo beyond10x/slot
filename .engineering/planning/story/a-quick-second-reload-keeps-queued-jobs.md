@@ -2,9 +2,15 @@
 format: aep.planning-md/3
 id: story:a-quick-second-reload-keeps-queued-jobs
 kind: story
-status: draft
+status: implemented
 title: A second reload right after a handover keeps every queued job
-revision: 1
+relations:
+- serves: vision:O2
+revision: 4
+transitions:
+- {from: "draft", to: "proposed", at: "2026-11-28T13:56:17Z", actor: "human:operator", revision: 2, decided_on: {"recorded":{"test_result":1}}}
+- {from: "proposed", to: "active", at: "2026-11-28T13:56:17Z", actor: "human:operator", revision: 3, decided_on: {"recorded":{"test_result":1}}}
+- {from: "active", to: "implemented", at: "2026-11-28T13:56:17Z", actor: "human:operator", revision: 4, decided_on: {"recorded":{"test_result":1}}}
 ---
 ## Outcome
 
