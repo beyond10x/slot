@@ -1,0 +1,12 @@
+{
+  "at": "2026-11-28T15:39:03Z",
+  "actor": "human:operator",
+  "artifact": "story:a-job-handed-to-a-node-syncs-what-the-wrapper-would",
+  "kind": "story",
+  "revision": 1,
+  "change": {
+    "change": "evidence",
+    "kind": "test_result",
+    "source": "cargo test -p b10x-slot --lib: 656 passed, with a_handed_job_sends_what_git_ignores_unless_its_caller_said_0 and the_host_file_names_the_sync_mode_of_handed_jobs"
+  }
+}
