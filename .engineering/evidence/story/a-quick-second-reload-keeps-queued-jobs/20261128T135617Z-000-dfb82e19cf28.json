@@ -1,0 +1,12 @@
+{
+  "at": "2026-11-28T13:56:17Z",
+  "actor": "human:operator",
+  "artifact": "story:a-quick-second-reload-keeps-queued-jobs",
+  "kind": "story",
+  "revision": 1,
+  "change": {
+    "change": "evidence",
+    "kind": "test_result",
+    "source": "cargo test -p b10x-slot-cli --test handover a_second_reload_right_after_a_handover_keeps_every_queued_job: red 3/3 without the fix (second handover 4 running 0 queued), green 3/3 with it (4 and 24); handover suite 15 passed"
+  }
+}
