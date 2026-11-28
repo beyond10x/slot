@@ -1,0 +1,12 @@
+{
+  "at": "2026-11-28T18:58:25Z",
+  "actor": "agent:slot",
+  "artifact": "story:a-queued-job-is-told-its-place",
+  "kind": "story",
+  "revision": 1,
+  "change": {
+    "change": "evidence",
+    "kind": "test_result",
+    "source": "cargo test --workspace --locked: 796 passed, 0 failed; server::tests::a_queued_job_is_told_its_place_now_and_then and jobserver::tests::a_waiter_reads_its_place_in_the_served_order pass"
+  }
+}
