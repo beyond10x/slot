@@ -1,0 +1,12 @@
+{
+  "at": "2026-11-28T19:37:46Z",
+  "actor": "agent:slot",
+  "artifact": "story:the-disk-floor-changes-without-a-restart",
+  "kind": "story",
+  "revision": 1,
+  "change": {
+    "change": "evidence",
+    "kind": "test_result",
+    "source": "cargo test --workspace --locked on the uncommitted tree of branch min-free-disk-live: b10x-slot lib 663 passed 0 failed, including server::tests::a_job_held_for_disk_starts_after_the_floor_is_lowered_without_a_reload, server::limits::tests::the_disk_floors_are_kept_beside_the_headroom_and_bad_ones_dropped, cli::tests::min_free_disk_takes_gb_or_default_and_a_light_floor and min_free_disk::tests (4); every other binary 0 failed; clippy -D warnings and fmt --check exit 0"
+  }
+}
