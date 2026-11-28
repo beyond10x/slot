@@ -1,0 +1,15 @@
+{
+  "at": "2026-11-28T20:28:16Z",
+  "actor": "agent:slot",
+  "artifact": "story:eviction-keeps-a-target-built-outside-the-job-log",
+  "kind": "story",
+  "revision": 2,
+  "change": {
+    "change": "redaction",
+    "literal_sha256": "2bc08cab434b15817d749a2c15f121bce7de439215a07ec3076df2a077d679d5",
+    "literal_chars": 12,
+    "replacement": "a-checkout",
+    "count": 1,
+    "reason": "a private repository name in a public store"
+  }
+}

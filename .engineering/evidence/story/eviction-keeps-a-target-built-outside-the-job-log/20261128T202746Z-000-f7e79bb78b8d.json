@@ -1,0 +1,12 @@
+{
+  "at": "2026-11-28T20:27:46Z",
+  "actor": "agent:slot",
+  "artifact": "story:eviction-keeps-a-target-built-outside-the-job-log",
+  "kind": "story",
+  "revision": 1,
+  "change": {
+    "change": "evidence",
+    "kind": "test_result",
+    "source": "cargo test -p b10x-slot --lib (6 new: evict::tests::{a_target_the_log_saw_3h_ago_built_on_disk_1m_ago_is_kept_and_says_why, a_target_whose_newest_disk_change_is_3h_ago_goes_as_before, a_nested_triple_profile_counts_as_built_on_disk, candidates_order_by_the_later_of_log_and_disk_time, the_disk_time_reads_profile_dirs_their_build_dirs_and_files_only}, server::tests::eviction_keeps_a_target_dir_built_on_disk_within_the_idle_keep): red 6 failed of 42 selected before the fix, green 42 passed after; slot --timeout 30m task check rc=0, lib 664 passed 0 failed (658 before), ui-ux 145 passed in 70.0 s of 120 s, site-ux 62 passed in 33.2 s"
+  }
+}
