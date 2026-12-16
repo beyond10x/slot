@@ -5808,7 +5808,8 @@ struct LocalFacts<'a> {
     disk_free: u64,
     joined_ms: i64,
     cpu_busy: f64,
-    /// Queued and running jobs.
+    /// Queued and running jobs of the pool, those handed to a node
+    /// included.
     jobs: &'a [&'a Job],
     host: HostFacts,
     /// The jobs this node ended.
@@ -5837,9 +5838,16 @@ fn whole_gib(b: u64) -> u32 {
     u32::try_from((b + GIB / 2) / GIB).unwrap_or(u32::MAX)
 }
 
-/// The daemon's own machine as a node.
+/// The daemon's own machine as a node. Its slots and jobs are those that
+/// run or wait on this machine: a job handed to a node holds no slot here
+/// and counts on that node's row.
 fn local_node(f: &LocalFacts<'_>) -> Node {
-    let running = || f.jobs.iter().filter(|j| j.state == JobState::Running);
+    let here = || {
+        f.jobs
+            .iter()
+            .filter(|j| matches!(j.node.as_str(), "" | LOCAL_NODE))
+    };
+    let running = || here().filter(|j| j.state == JobState::Running);
     let count = |n: usize| u32::try_from(n).unwrap_or(u32::MAX);
     Node {
         node_id: LOCAL_NODE.to_string(),
@@ -5857,12 +5865,7 @@ fn local_node(f: &LocalFacts<'_>) -> Node {
         disk_gib: whole_gib(f.disk_total),
         max_worktrees: None,
         running_jobs: count(running().count()),
-        queued_jobs: count(
-            f.jobs
-                .iter()
-                .filter(|j| j.state == JobState::Queued)
-                .count(),
-        ),
+        queued_jobs: count(here().filter(|j| j.state == JobState::Queued).count()),
         slot_version: env!("SLOT_VERSION").to_string(),
         cpu_busy_milli: Some((f.cpu_busy.max(0.0) * 1000.0).round() as u32),
         memory_used_mib: Some(

@@ -256,6 +256,60 @@ fn the_local_node_counts_jobs_slots_and_sizes() {
     assert_eq!(on_local_node(a.clone()).node, LOCAL_NODE);
 }
 
+/// The local node counts only the jobs that run or wait on this machine
+/// (no node, or the local one): a job handed to a node holds no slot here
+/// and counts on that node's row, so a pool whose jobs all run on a node is
+/// idle here.
+#[test]
+fn the_local_node_leaves_out_the_jobs_on_a_node() {
+    // Slots, slots in use, running and queued jobs of the local row.
+    fn counts(jobs: &[&Job]) -> (u32, u32, u32, u32) {
+        let n = local_node(&LocalFacts {
+            cluster: "host",
+            devices: &crate::devices::Devices::new(),
+            cpus: 20,
+            slots: 20,
+            memory: 32 << 30,
+            available: 20 << 30,
+            disk_total: 1800 << 30,
+            disk_free: 604 << 30,
+            joined_ms: 1_763_899_200_000,
+            cpu_busy: 0.0,
+            jobs,
+            host: HostFacts {
+                booted_ms: None,
+                poweroff_ms: None,
+                busy: 0.0,
+                load1: None,
+            },
+            ended: &Tally::default(),
+            now: 1_763_899_200_000,
+            draining: false,
+        });
+        (n.slots, n.slots_in_use, n.running_jobs, n.queued_jobs)
+    }
+    let job = |state: JobState, tokens: u32, node: &str| Job {
+        tokens,
+        state,
+        node: node.to_string(),
+        ..serde_json::from_str::<Job>(
+            r#"{"id":1,"argv":["true"],"cwd":"/w","repo":"r","toolchain":"other",
+            "remote":false,"tokens":1,"state":"queued","enqueued_ms":1,"started_ms":0,
+            "ended_ms":0,"exit":0,"cpu_s":0.0,"compile_server_cpu_s":0.0,"peak_rss":0}"#,
+        )
+        .unwrap()
+    };
+    let here = job(JobState::Running, 2, "");
+    let named = job(JobState::Running, 1, LOCAL_NODE);
+    let waits = job(JobState::Queued, 1, "");
+    let handed = job(JobState::Running, 10, "build-1");
+    let handed_too = job(JobState::Running, 10, "build-1");
+    let there = job(JobState::Queued, 4, "build-1");
+    let mixed = [&here, &named, &waits, &handed, &handed_too, &there];
+    assert_eq!(counts(&mixed), (20, 3, 2, 1));
+    assert_eq!(counts(&[&handed, &handed_too, &there]), (20, 0, 0, 0));
+}
+
 /// The local node reports the machine's boot, its scheduled poweroff, the
 /// CPUs busy on the whole host and its load, beside the pool's own CPUs.
 #[test]

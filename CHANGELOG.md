@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- Fixed: the local row of `GET /api/nodes` (and so the local node card of the web view)
+  counted every job of the pool, jobs handed to a build node included: a daemon
+  whose jobs all ran on a node showed its own machine full (`slots_in_use` at the pool's limit,
+  every handed job among `running_jobs`) while it was idle. The row's `slots_in_use`,
+  `running_jobs` and `queued_jobs` now count only the jobs that run or wait on this machine (no
+  node, or `local`); a handed job counts on its node's row only. A queued job that may still go
+  to a node waits here until it goes, so it counts here, as in `slot status`.
+
 ## 0.59.0 — 2026-12-08
 
 - Fixed: a job that needs a device, run with the `SLOT_HOST` and `SLOT_SPILLED` a node-mode
